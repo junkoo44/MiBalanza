@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy / Política de Privacidad — MiBalanza</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --surface: #ffffff;
+    --accent: #2d6a4f;
+    --accent-light: #e8f4ef;
+    --text: #1a1a1a;
+    --muted: #6b7280;
+    --border: #e5e1d8;
+    --heading-font: 'DM Serif Display', Georgia, serif;
+    --body-font: 'DM Sans', sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: var(--body-font); font-weight: 300; line-height: 1.8; font-size: 16px; }
+
+  .lang-switcher {
+    position: fixed; top: 20px; right: 20px; z-index: 100;
+    display: flex; background: white; border-radius: 50px;
+    padding: 4px; box-shadow: 0 2px 16px rgba(0,0,0,0.12);
+    border: 1px solid var(--border);
+  }
+  .lang-btn {
+    padding: 7px 18px; border-radius: 50px; border: none;
+    background: transparent; font-family: var(--body-font);
+    font-size: 13px; font-weight: 500; letter-spacing: 0.5px;
+    cursor: pointer; color: var(--muted); transition: all 0.2s ease;
+  }
+  .lang-btn.active { background: var(--accent); color: white; }
+  .lang-btn:hover:not(.active) { color: var(--accent); }
+
+  [data-lang] { display: none; }
+  body.lang-es [data-lang="es"] { display: block; }
+  body.lang-en [data-lang="en"] { display: block; }
+  [data-lang-inline] { display: none; }
+  body.lang-es [data-lang-inline="es"] { display: inline; }
+  body.lang-en [data-lang-inline="en"] { display: inline; }
+
+  header { background: var(--accent); color: white; padding: 60px 40px 50px; position: relative; overflow: hidden; }
+  header::before { content: '⚖️'; position: absolute; right: 40px; top: 50%; transform: translateY(-50%); font-size: 100px; opacity: 0.12; }
+  header .app-name { font-weight: 300; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; opacity: 0.75; margin-bottom: 12px; }
+  header h1 { font-family: var(--heading-font); font-size: clamp(28px, 5vw, 52px); font-weight: 400; line-height: 1.1; margin-bottom: 16px; }
+  header .meta { font-size: 13px; opacity: 0.7; letter-spacing: 0.5px; }
+
+  .container { max-width: 780px; margin: 0 auto; padding: 60px 24px 100px; }
+
+  .summary-card { background: var(--accent-light); border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0; padding: 28px 32px; margin-bottom: 56px; }
+  .summary-card h2 { font-family: var(--heading-font); font-size: 20px; color: var(--accent); margin-bottom: 16px; }
+  .data-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .data-item { background: white; border-radius: 8px; padding: 14px 16px; display: flex; align-items: flex-start; gap: 10px; font-size: 14px; }
+  .data-item .icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .data-item strong { display: block; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+  .data-item span { color: var(--muted); font-size: 12px; }
+
+  section { margin-bottom: 52px; }
+  h2.section-title { font-family: var(--heading-font); font-size: 28px; font-weight: 400; color: var(--text); margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+  h3.subsection-title { font-family: var(--heading-font); font-size: 19px; font-weight: 400; color: var(--accent); margin: 28px 0 10px; }
+  p { color: #374151; margin-bottom: 14px; font-size: 15.5px; }
+  ul { padding-left: 20px; margin-bottom: 14px; }
+  ul li { color: #374151; font-size: 15.5px; margin-bottom: 8px; }
+  ul li strong { color: var(--text); font-weight: 500; }
+
+  .highlight-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; margin: 16px 0; }
+  .highlight-box.green { background: var(--accent-light); border-color: #b7dfc9; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 16px 0; background: var(--surface); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+  th { background: var(--accent); color: white; padding: 12px 16px; text-align: left; font-weight: 500; font-size: 13px; letter-spacing: 0.5px; }
+  td { padding: 12px 16px; border-bottom: 1px solid var(--border); color: #374151; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #fafaf8; }
+
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 500; }
+  .badge.yes { background: #dcfce7; color: #166534; }
+  .badge.no { background: #f3f4f6; color: #6b7280; }
+  .badge.optional { background: #fef9c3; color: #854d0e; }
+
+  .contact-box { background: var(--accent); color: white; border-radius: 14px; padding: 32px 36px; margin-top: 16px; }
+  .contact-box a { color: #a7f3d0; text-decoration: none; font-weight: 500; }
+  .contact-box a:hover { text-decoration: underline; }
+
+  footer { text-align: center; padding: 32px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); }
+  a { color: var(--accent); }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+
+  @media (max-width: 560px) {
+    .data-grid { grid-template-columns: 1fr; }
+    .lang-switcher { top: 12px; right: 12px; }
+    header { padding: 60px 20px 40px; }
+  }
+</style>
+</head>
+<body class="lang-es">
+
+<div class="lang-switcher">
+  <button class="lang-btn active" onclick="setLang('es')">ES</button>
+  <button class="lang-btn" onclick="setLang('en')">EN</button>
+</div>
+
+<header>
+  <div class="app-name">MiBalanza · <span data-lang-inline="es">Seguimiento de peso</span><span data-lang-inline="en">Weight Tracking</span></div>
+  <h1><span data-lang-inline="es">Política de Privacidad</span><span data-lang-inline="en">Privacy Policy</span></h1>
+  <div class="meta">
+    <span data-lang-inline="es">Última actualización: 18 de abril de 2026 · Argentina</span>
+    <span data-lang-inline="en">Last updated: April 18, 2026 · Argentina</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ═══════════ ESPAÑOL ═══════════ -->
+  <div data-lang="es">
+
+    <div class="summary-card">
+      <h2>Resumen de datos que recopilamos</h2>
+      <p style="font-size:14px;color:#374151;margin-bottom:16px;">Tu privacidad es importante. MiBalanza <strong>no comparte tus datos con terceros</strong>. Aquí un resumen claro:</p>
+      <div class="data-grid">
+        <div class="data-item"><span class="icon">👤</span><div><strong>Nombre y email</strong><span>Solo si iniciás sesión con Google. Opcional.</span></div></div>
+        <div class="data-item"><span class="icon">⚖️</span><div><strong>Peso, altura e IMC</strong><span>Dato principal. Guardado en la nube si iniciaste sesión.</span></div></div>
+        <div class="data-item"><span class="icon">🔑</span><div><strong>ID de usuario</strong><span>Generado por Firebase para tu cuenta. Opcional.</span></div></div>
+        <div class="data-item"><span class="icon">📄</span><div><strong>Archivos CSV</strong><span>Solo se leen localmente al importar. No se suben a ningún servidor.</span></div></div>
+      </div>
+    </div>
+
+    <section>
+      <h2 class="section-title">1. Introducción</h2>
+      <p>Esta Política de Privacidad describe cómo <strong>MiBalanza</strong> ("la Aplicación", "nosotros") recopila, usa y protege tu información personal cuando utilizás la app.</p>
+      <p>Al usar MiBalanza, aceptás las prácticas descritas en esta política. Si no estás de acuerdo, podés usar la app sin iniciar sesión, aunque sin acceso a la sincronización en la nube.</p>
+      <p><strong>País de operación:</strong> Argentina. Los datos se procesan bajo la Ley 25.326 de Protección de Datos Personales.</p>
+    </section>
+
+    <section>
+      <h2 class="section-title">2. Datos que recopilamos</h2>
+
+      <h3 class="subsection-title">2.1 Datos de cuenta (opcionales)</h3>
+      <p>Si elegís iniciar sesión con Google, recopilamos a través de Firebase Authentication:</p>
+      <ul>
+        <li><strong>Nombre completo</strong> — provisto por tu cuenta de Google.</li>
+        <li><strong>Dirección de correo electrónico</strong> — provista por tu cuenta de Google.</li>
+        <li><strong>ID de usuario (Firebase UID)</strong> — identificador único generado por Firebase para asociar tu cuenta con tus datos.</li>
+      </ul>
+      <div class="highlight-box green">
+        <strong>ℹ️ El inicio de sesión es completamente opcional.</strong> Podés usar MiBalanza sin crear una cuenta. Sin sesión iniciada, tus datos se guardan solo en tu dispositivo y no se sincronizan en la nube.
+      </div>
+
+      <h3 class="subsection-title">2.2 Datos de estado físico</h3>
+      <p>La función principal de la app es registrar tu evolución de peso. Recopilamos:</p>
+      <ul>
+        <li><strong>Peso corporal</strong> — medido vía Bluetooth desde tu balanza Gadnic.</li>
+        <li><strong>Altura</strong> — ingresada manualmente por vos (opcional, para calcular el IMC).</li>
+        <li><strong>Índice de Masa Corporal (IMC)</strong> — calculado automáticamente a partir del peso y la altura.</li>
+        <li><strong>Fecha y hora de cada medición</strong> — para mostrar el historial y los gráficos.</li>
+      </ul>
+      <p>Si iniciaste sesión, estos datos se guardan en <strong>Firebase Firestore</strong> (Google Cloud, región <code>southamerica-east1</code>). Sin sesión, se almacenan únicamente en tu dispositivo.</p>
+
+      <h3 class="subsection-title">2.3 Archivos CSV (importación/exportación)</h3>
+      <ul>
+        <li><strong>Importación:</strong> el archivo CSV se lee localmente en tu dispositivo. Los datos se cargan en la app pero el archivo nunca se sube a ningún servidor.</li>
+        <li><strong>Exportación:</strong> se genera un CSV que se guarda en el almacenamiento de tu dispositivo. No se envía a ningún servidor ni tercero.</li>
+      </ul>
+
+      <h3 class="subsection-title">2.4 Datos de uso (NO recopilados)</h3>
+      <div class="highlight-box">
+        MiBalanza <strong>no utiliza</strong> herramientas de analytics, publicidad, rastreo de comportamiento, ni servicios de diagnóstico como Firebase Analytics o Crashlytics. No recopilamos datos de uso, logs de fallos, ni identificadores de dispositivo más allá del Firebase UID vinculado a tu cuenta.
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">3. Resumen de recopilación y uso</h2>
+      <table>
+        <thead><tr><th>Dato</th><th>¿Se recopila?</th><th>¿Se comparte?</th><th>¿Es obligatorio?</th></tr></thead>
+        <tbody>
+          <tr><td>Nombre</td><td><span class="badge yes">Sí</span></td><td><span class="badge no">No</span></td><td><span class="badge optional">Opcional</span></td></tr>
+          <tr><td>Email</td><td><span class="badge yes">Sí</span></td><td><span class="badge no">No</span></td><td><span class="badge optional">Opcional</span></td></tr>
+          <tr><td>ID de usuario (Firebase UID)</td><td><span class="badge yes">Sí</span></td><td><span class="badge no">No</span></td><td><span class="badge optional">Opcional</span></td></tr>
+          <tr><td>Peso, altura e IMC</td><td><span class="badge yes">Sí</span></td><td><span class="badge no">No</span></td><td><span class="badge yes">Sí (función principal)</span></td></tr>
+          <tr><td>Archivos CSV</td><td><span class="badge yes">Temporal</span></td><td><span class="badge no">No</span></td><td><span class="badge optional">Opcional</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 class="section-title">4. Cómo usamos tus datos</h2>
+      <p>Usamos tus datos exclusivamente para:</p>
+      <ul>
+        <li><strong>Funcionalidad de la app:</strong> mostrar gráficos de evolución de peso, calcular el IMC y gestionar tu historial de pesajes.</li>
+        <li><strong>Sincronización en la nube:</strong> guardar y recuperar tus datos entre sesiones y dispositivos (solo si iniciaste sesión).</li>
+        <li><strong>Gestión de cuenta:</strong> identificarte para asociar tus datos a tu cuenta de Google.</li>
+      </ul>
+      <p>MiBalanza <strong>no usa tus datos</strong> para publicidad, marketing, análisis de comportamiento, ni los comparte con ninguna empresa, organización o tercero.</p>
+    </section>
+
+    <section>
+      <h2 class="section-title">5. Servicios de terceros</h2>
+      <p>MiBalanza utiliza únicamente los siguientes servicios de Google/Firebase:</p>
+      <ul>
+        <li><strong>Firebase Authentication</strong> — para el inicio de sesión con Google.</li>
+        <li><strong>Firebase Firestore</strong> — para almacenar tus datos en la nube (región <code>southamerica-east1</code>).</li>
+      </ul>
+      <p>Estos servicios están sujetos a la <a href="https://policies.google.com/privacy" target="_blank">Política de Privacidad de Google</a>. No utilizamos ningún otro SDK, servicio de analytics, publicidad ni rastreo de terceros.</p>
+    </section>
+
+    <section>
+      <h2 class="section-title">6. Retención de datos</h2>
+      <p>Conservamos tus datos mientras mantengas una cuenta activa. Si eliminás tu cuenta:</p>
+      <ul>
+        <li>Tus datos de peso, altura e IMC se eliminan de Firestore.</li>
+        <li>Los datos de autenticación se eliminan de Firebase Authentication.</li>
+        <li>Pueden permanecer en copias de seguridad cifradas por un período limitado antes de su eliminación definitiva.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="section-title">7. Tus derechos</h2>
+      <p>Tenés derecho a acceder, corregir, eliminar y exportar tus datos. Podés exportar tu historial en CSV directamente desde la app.</p>
+      <div class="highlight-box green">
+        <strong>Para solicitar la eliminación de tu cuenta y datos</strong>, completá el siguiente formulario:<br><br>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfYAB0LmlCM6D-3c0I_nq521EVLmZo25B-5TC8v-6W_UErW-w/viewform" target="_blank">👉 Formulario de eliminación de datos</a>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">8. Seguridad</h2>
+      <ul>
+        <li>Todos los datos se transfieren mediante <strong>conexiones cifradas (HTTPS/TLS)</strong>.</li>
+        <li>Los datos en Firestore están protegidos por <strong>reglas de seguridad</strong> que garantizan que solo vos podés acceder a tu información.</li>
+        <li>Firebase Authentication gestiona las credenciales de forma segura sin que nosotros accedamos a tu contraseña de Google.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="section-title">9. Menores de edad</h2>
+      <p>MiBalanza no está dirigida a personas menores de 16 años. No recopilamos intencionalmente datos de menores. Si sos padre/madre/tutor y creés que tu hijo/a nos proporcionó datos, contactanos para eliminarlos.</p>
+    </section>
+
+    <section>
+      <h2 class="section-title">10. Cambios a esta política</h2>
+      <p>Podemos actualizar esta política ocasionalmente. Te notificaremos de cambios importantes a través de la app o por email. La fecha de "última actualización" siempre refleja la versión vigente.</p>
+    </section>
+
+    <section>
+      <h2 class="section-title">11. Contacto</h2>
+      <div class="contact-box">
+        <p style="color:white;margin-bottom:8px;">¿Preguntas sobre esta política o tus datos?</p>
+        <p style="color:rgba(255,255,255,0.8);font-size:14px;margin-bottom:16px;">Respondemos en un plazo máximo de 30 días hábiles.</p>
+        <a href="mailto:leonel.antonucci+apps@gmail.com">📧 leonel.antonucci+apps@gmail.com</a>
+      </div>
+    </section>
+
+  </div><!-- /es -->
+
+  <!-- ═══════════ ENGLISH ═══════════ -->
+  <div data-lang="en">
+
+    <div class="summary-card">
+      <h2>Summary of data we collect</h2>
+      <p style="font-size:14px;color:#374151;margin-bottom:16px;">Your privacy matters. MiBalanza <strong>does not share your data with third parties</strong>. Here is a clear summary:</p>
+      <div class="data-grid">
+        <div class="data-item"><span class="icon">👤</span><div><strong>Name & email</strong><span>Only if you sign in with Google. Optional.</span></div></div>
+        <div class="data-item"><span class="icon">⚖️</span><div><strong>Weight, height & BMI</strong><span>Core app data. Saved to the cloud if signed in.</span></div></div>
+        <div class="data-item"><span class="icon">🔑</span><div><strong>User ID</strong><span>Generated by Firebase for your account. Optional.</span></div></div>
+        <div class="data-item"><span class="icon">📄</span><div><strong>CSV files</strong><span>Read locally on import only. Never uploaded to any server.</span></div></div>
+      </div>
+    </div>
+
+    <section>
+      <h2 class="section-title">1. Introduction</h2>
+      <p>This Privacy Policy describes how <strong>MiBalanza</strong> ("the App", "we", "us") collects, uses, and protects your personal information when you use the app.</p>
+      <p>By using MiBalanza, you agree to the practices described in this policy. If you do not agree, you may use the app without signing in, though cloud synchronization will not be available.</p>
+      <p><strong>Country of operation:</strong> Argentina. Data is processed under Argentina's Law 25.326 on Personal Data Protection.</p>
+    </section>
+
+    <section>
+      <h2 class="section-title">2. Data we collect</h2>
+
+      <h3 class="subsection-title">2.1 Account data (optional)</h3>
+      <p>If you choose to sign in with Google, we collect the following through Firebase Authentication:</p>
+      <ul>
+        <li><strong>Full name</strong> — provided by your Google account.</li>
+        <li><strong>Email address</strong> — provided by your Google account.</li>
+        <li><strong>User ID (Firebase UID)</strong> — a unique identifier generated by Firebase to link your account to your data.</li>
+      </ul>
+      <div class="highlight-box green">
+        <strong>ℹ️ Sign-in is entirely optional.</strong> You can use MiBalanza without an account. Without signing in, your data is stored only on your device and is not synced to the cloud.
+      </div>
+
+      <h3 class="subsection-title">2.2 Physical fitness data</h3>
+      <p>The core purpose of the app is to track your weight progress. We collect:</p>
+      <ul>
+        <li><strong>Body weight</strong> — measured via Bluetooth from your Gadnic scale.</li>
+        <li><strong>Height</strong> — entered manually by you (optional, used to calculate BMI).</li>
+        <li><strong>Body Mass Index (BMI)</strong> — calculated automatically from your weight and height.</li>
+        <li><strong>Date and time of each measurement</strong> — to display your history and charts.</li>
+      </ul>
+      <p>If you are signed in, this data is stored in <strong>Firebase Firestore</strong> (Google Cloud, region <code>southamerica-east1</code>). Without sign-in, data is stored only on your device.</p>
+
+      <h3 class="subsection-title">2.3 CSV files (import/export)</h3>
+      <ul>
+        <li><strong>Import:</strong> the CSV file is read locally on your device. Data is loaded into the app, but the file itself is never uploaded to any server.</li>
+        <li><strong>Export:</strong> a CSV file is generated and saved to your device storage. It is not sent to any server or third party.</li>
+      </ul>
+
+      <h3 class="subsection-title">2.4 Usage data (NOT collected)</h3>
+      <div class="highlight-box">
+        MiBalanza does <strong>not use</strong> analytics tools, advertising, behavioral tracking, or diagnostic services such as Firebase Analytics or Crashlytics. We do not collect usage data, crash logs, or device identifiers beyond the Firebase UID linked to your account.
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">3. Data collection summary</h2>
+      <table>
+        <thead><tr><th>Data</th><th>Collected?</th><th>Shared?</th><th>Required?</th></tr></thead>
+        <tbody>
+          <tr><td>Name</td><td><span class="badge yes">Yes</span></td><td><span class="badge no">No</span></td><td><span class="badge optional">Optional</span></td></tr>
+          <tr><td>Email</td><td><span class="badge yes">Yes</span></td><td><span class="badge no">No</span></td><td><span class="badge optional">Optional</span></td></tr>
+          <tr><td>User ID (Firebase UID)</td><td><span class="badge yes">Yes</span></td><td><span class="badge no">No</span></td><td><span class="badge optional">Optional</span></td></tr>
+          <tr><td>Weight, height & BMI</td><td><span class="badge yes">Yes</span></td><td><span class="badge no">No</span></td><td><span class="badge yes">Yes (core feature)</span></td></tr>
+          <tr><td>CSV files</td><td><span class="badge yes">Temporary</span></td><td><span class="badge no">No</span></td><td><span class="badge optional">Optional</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 class="section-title">4. How we use your data</h2>
+      <p>We use your data exclusively for:</p>
+      <ul>
+        <li><strong>App functionality:</strong> displaying weight progress charts, calculating BMI, and managing your measurement history.</li>
+        <li><strong>Cloud synchronization:</strong> saving and restoring your data across sessions and devices (only if signed in).</li>
+        <li><strong>Account management:</strong> identifying you to associate your data with your Google account.</li>
+      </ul>
+      <p>MiBalanza <strong>does not use your data</strong> for advertising, marketing, or behavioral analysis, and does not share it with any company, organization, or third party.</p>
+    </section>
+
+    <section>
+      <h2 class="section-title">5. Third-party services</h2>
+      <p>MiBalanza uses only the following Google/Firebase services:</p>
+      <ul>
+        <li><strong>Firebase Authentication</strong> — for Google sign-in.</li>
+        <li><strong>Firebase Firestore</strong> — to store your data in the cloud (region <code>southamerica-east1</code>).</li>
+      </ul>
+      <p>These services are subject to <a href="https://policies.google.com/privacy" target="_blank">Google's Privacy Policy</a>. We do not use any other SDK, analytics service, advertising platform, or third-party tracker.</p>
+    </section>
+
+    <section>
+      <h2 class="section-title">6. Data retention</h2>
+      <p>We retain your data for as long as your account remains active. If you delete your account:</p>
+      <ul>
+        <li>Your weight, height, and BMI data will be deleted from Firestore.</li>
+        <li>Authentication data will be deleted from Firebase Authentication.</li>
+        <li>Data may remain in encrypted backups for a limited period before permanent deletion.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="section-title">7. Your rights</h2>
+      <p>You have the right to access, correct, delete, and export your data. You can export your history as a CSV directly from the app.</p>
+      <div class="highlight-box green">
+        <strong>To request deletion of your account and data</strong>, please fill out the following form:<br><br>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfYAB0LmlCM6D-3c0I_nq521EVLmZo25B-5TC8v-6W_UErW-w/viewform" target="_blank">👉 Data deletion request form</a>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">8. Security</h2>
+      <ul>
+        <li>All data is transmitted via <strong>encrypted connections (HTTPS/TLS)</strong>.</li>
+        <li>Firestore data is protected by <strong>security rules</strong> ensuring only you can access your information.</li>
+        <li>Firebase Authentication handles credentials securely — we never access your Google password.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="section-title">9. Children's privacy</h2>
+      <p>MiBalanza is not directed at children under 16. We do not knowingly collect data from minors. If you are a parent or guardian and believe your child has provided us with data, please contact us so we can delete it.</p>
+    </section>
+
+    <section>
+      <h2 class="section-title">10. Changes to this policy</h2>
+      <p>We may update this Privacy Policy from time to time. We will notify you of significant changes through the app or by email. The "last updated" date always reflects the current version.</p>
+    </section>
+
+    <section>
+      <h2 class="section-title">11. Contact</h2>
+      <div class="contact-box">
+        <p style="color:white;margin-bottom:8px;">Questions about this policy or your data?</p>
+        <p style="color:rgba(255,255,255,0.8);font-size:14px;margin-bottom:16px;">We respond within 30 business days.</p>
+        <a href="mailto:leonel.antonucci+apps@gmail.com">📧 leonel.antonucci+apps@gmail.com</a>
+      </div>
+    </section>
+
+  </div><!-- /en -->
+
+</div><!-- /container -->
+
+<footer>
+  © 2026 MiBalanza ·
+  <span data-lang-inline="es">Desarrollado en Argentina</span>
+  <span data-lang-inline="en">Developed in Argentina</span>
+  · <a href="mailto:leonel.antonucci+apps@gmail.com">leonel.antonucci+apps@gmail.com</a>
+</footer>
+
+<script>
+  function setLang(lang) {
+    document.body.className = 'lang-' + lang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
+    });
+    try { localStorage.setItem('mibalanza-lang', lang); } catch(e) {}
+  }
+  try {
+    const saved = localStorage.getItem('mibalanza-lang');
+    if (saved === 'en') setLang('en');
+  } catch(e) {}
+</script>
+
+</body>
+</html>
